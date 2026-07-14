@@ -1,0 +1,5 @@
+.env
+__pycache__
+products.json
+vectors.json
+raw_response.json
