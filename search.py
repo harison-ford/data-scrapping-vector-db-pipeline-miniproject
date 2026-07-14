@@ -80,18 +80,13 @@ str_reponse = chat_completion.choices[0].message.content
 parsed = json.loads(str_reponse)
 filters = parsed['filters']
 semantic_query = parsed['semantic_query']
-print(f"Semantic Query: {semantic_query}")
-print(f"Filters: {filters}")
+
 
 model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 embedding = model.encode(semantic_query, normalize_embeddings=True).tolist()
 
 results = index.query(vector=embedding,top_k=10, include_metadata=True, filter=filters)
 print(f"Found {len(results.matches)} results.")
-
-# print("Result type: ", type(results))
-# print('result: ', results)
-
 
 products = []
 for product in results.matches:
